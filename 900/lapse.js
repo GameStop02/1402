@@ -1696,7 +1696,7 @@ export async function kexploit() {
     }
     
     if (localStorage.ExploitLoaded === "yes" && sessionStorage.ExploitLoaded != "yes") {
-        msgs.innerHTML = "تم تحميل GoldHEN مسبقًا ...";
+        msgs.innerHTML = "تم تحميل nexHEN مسبقًا ...";
         return new Promise(() => {});
     }
  
@@ -1837,8 +1837,8 @@ function hostFail() {
 kexploit().then(() => {
     setTimeout(() => {
         try {
-            runPayload("./goldhen_2.4b18.14.bin");
-            msgs.innerHTML = "تم تحميل GoldHEN v2.4b18.14 بنجاح ...";
+            runPayload("./nexHEN-PS4.bin");
+            msgs.innerHTML = "تم تحميل nexHEN v1.05 بنجاح ...";
         } catch (e) {
             hostFail();
         }
