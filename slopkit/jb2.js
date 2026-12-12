@@ -32,7 +32,7 @@ const params = new URLSearchParams(location.search);
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "تم تحميل GoldHEN v2.4b18.14 بنجاح ...";
+  if (m) m.innerHTML = "تم تحميل nexHEN v1.05 بنجاح ...";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
@@ -43,7 +43,7 @@ function hostFail() {
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "تم تحميل GoldHEN مسبقًا ...";
+  if (m) m.innerHTML = "تم تحميل nexHEN مسبقًا ...";
 }
 function hostRetry() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
@@ -124,7 +124,7 @@ const FROM_LANDING = (function () {
    takes over, autostart included, and it arms with a proper referrer and a
    visible countdown. A probe is exempt: it fires nothing and patches
    nothing. */
-const SESSION_DONE_KEY = "jb2.goldhen_done";
+const SESSION_DONE_KEY = "jb2.nexhen_done";
 const SENT_HOME = (function () {
   const want = params.get("afterglow");
   let sessionDone = false;
@@ -391,10 +391,10 @@ let mainMf = null,
 
 (async function () {
   if (SENT_HOME) return;
-  // Defaults: afterglow + GoldHEN only.
+  // Defaults: afterglow + nexHEN.
   if (!params.get("afterglow")) params.set("afterglow", "1");
-  if (!params.get("mode")) params.set("mode", "goldhen");
-  if (!params.get("payload")) params.set("payload", "goldhen_2.4b18.14.bin");
+  if (!params.get("mode")) params.set("mode", "enabler");
+  if (!params.get("payload")) params.set("payload", "nexHEN-PS4.bin");
   let p = null;
 
   try {
@@ -606,7 +606,7 @@ let mainMf = null,
       ? "slopkit/patches/" + fwKey.replace(".", "") + ".bin"
       : "slopkit/patches/" + (off.kpatch || fwKey.replace(".", "") + ".bin");
     const PAYLOAD_FILE = OWN_KERNEL_STAGE
-      ? (params.get("payload") || "goldhen_2.4b18.14.bin")
+      ? (params.get("payload") || "nexHEN-PS4.bin")
       : off.payload || "payload.bin";
     const needPatch = OWN_KERNEL_STAGE ? [] : ["k_sysent_661", "k_jmp_rsi"].filter(
       (k) => off[k] === undefined,

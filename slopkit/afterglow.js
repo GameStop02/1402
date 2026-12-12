@@ -1166,7 +1166,7 @@ async function fetchBytes(url, tag, ms) {
   }
 }
 
-/* Firmware bin (1400.bin, 1402.bin, 1300.bin, ...) applied before GoldHEN. */
+/* Firmware bin (1400.bin, 1402.bin, 1300.bin, ...) applied before nexHEN. */
 async function applyFwBin(room) {
   const c = host();
   if (STATE.ctx && STATE.ctx.params && STATE.ctx.params.get("fwbin") === "0") {
@@ -1196,7 +1196,7 @@ async function applyFwBin(room) {
   }
   if (!pset || !pset.length) {
     say("[g] no " + FW_KEY.replace(".", "") + ".bin for firmware " + FW_KEY
-        + " -- GoldHEN will not be started without it");
+        + " -- nexHEN will not be started without it");
     return false;
   }
   if (pset.length > 0x400 - 0xc0) {
@@ -1210,30 +1210,20 @@ async function applyFwBin(room) {
   return true;
 }
 
-/* Which loader runs is decided by the CONTENT, not by the file name. There
-   are two forms and they look alike from outside:
-     - composite image: stub area plus payload at 0x50000, exactly
-       nlOff+nlLen bytes. Needs the patch chain, the trampoline and the
-       padding RW.
-     - raw payload: begins with `e9` (jmp rel32), like hen.bin. Mapped and
-       started as a thread.
-   A GoldHEN loader is the second form; going by its name it would have taken
-   the composite path and been rejected by the length check. */
+/* nexHEN's PS4 BIN is a raw payload. Its official file starts with a
+   verified function prologue and runs in a thread after firmware patches. */
 async function loadEnabler(url, k, kbase, room) {
   const blob = await fetchBytes(url, "e");
   if (blob === null) return false;
-  if (blob.length === GH.nlOff + GH.nlLen) {
-    say("[e] " + blob.length + " bytes -- composite image, patch chain path");
-    return loadGoldhen(url, k, kbase, room, blob);
-  }
-  if (blob.length && blob[0] === 0xe9) {
-    say("[e] " + blob.length + " bytes, leading jmp -- raw payload path");
-    // Here too: GoldHEN expects to find its patches in place.
+  if (blob.length && (blob[0] === 0xe9 ||
+      (blob.length >= 4 && blob[0] === 0x55 && blob[1] === 0x48 &&
+       blob[2] === 0x89 && blob[3] === 0xe5))) {
+    say("[e] " + blob.length + " bytes, recognized payload entry -- raw payload path");
+    // nexHEN's official PS4 BIN begins with push rbp; mov rbp,rsp.
     if (!(await applyFwBin(room))) return false;
     return loadPayload(url, blob);
   }
-  say("[e] " + blob.length + " bytes: neither the composite image ("
-      + (GH.nlOff + GH.nlLen) + ") nor a raw payload (leading jmp) -- refusing");
+  say("[e] " + blob.length + " bytes: unsupported nexHEN payload header -- refusing");
   return false;
 }
 
@@ -1255,8 +1245,10 @@ async function loadPayload(url, preloaded) {
   }
 
   if (!blob.length) { say("[p] " + url + " is empty"); return false; }
-  if (blob[0] !== 0xe9) {
-    say("[p] " + url + " does not start with a jmp -- not a raw payload, refusing");
+  const nexhenEntry = blob.length >= 4 && blob[0] === 0x55 && blob[1] === 0x48 &&
+      blob[2] === 0x89 && blob[3] === 0xe5;
+  if (blob[0] !== 0xe9 && !nexhenEntry) {
+    say("[p] " + url + " has an unsupported entry header -- not a raw payload, refusing");
     return false;
   }
 
@@ -2401,11 +2393,11 @@ async function attempt(ctx, opts) {
       ? "handles defused -- this page may close"
       : "the handles are NOT defused -- do not let this page close");
 
-  /* Default GoldHEN only. Binary sits next to index.html. */
-  const want = (ctx.params && ctx.params.get("payload")) || "goldhen_2.4b18.14.bin";
-  const mode = (ctx.params && ctx.params.get("mode")) || "goldhen";
+  /* Default nexHEN payload sits next to index.html. */
+  const want = (ctx.params && ctx.params.get("payload")) || "nexHEN-PS4.bin";
+  const mode = (ctx.params && ctx.params.get("mode")) || "enabler";
   if (want !== "0" && want !== "") {
-    iface.payload = (mode === "goldhen")
+    iface.payload = (mode === "enabler")
       ? await loadEnabler(want, k, kbase, hostFree)
       : await loadPayload(want);
   }

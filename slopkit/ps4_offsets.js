@@ -648,7 +648,7 @@ PS4["14.00"] = Object.assign({}, PS4["13.52"], {
     "state=14.00 " +
     "webkit=13.52-identical " +
     "kernel=afterglow (apm-UAF, own kernel stage) " +
-    "payload=hen.bin|goldhen.bin",
+    "payload=nexHEN-PS4.bin",
 
   k_stubs: undefined,
   wk___imp_pthread_create: undefined,
@@ -678,7 +678,7 @@ PS4["14.00"] = Object.assign({}, PS4["13.52"], {
 PS4["14.02"] = Object.assign({}, PS4["14.00"], {
   fw_status:
     "state=14.02 webkit=inherited-from-14.00 (unmeasured, checked at runtime) " +
-    "kernel=afterglow (apm-UAF, own kernel stage) payload=hen.bin|goldhen.bin",
+    "kernel=afterglow (apm-UAF, own kernel stage) payload=nexHEN-PS4.bin",
 });
 
 export function offsetsFor(uaString) {

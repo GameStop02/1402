@@ -32,7 +32,7 @@ const STOP_BEFORE_DOUBLE = params.get("stop") === "beforedouble";
 function hostOk() {
   var m = document.getElementById("msgs");
   if (m) {
-    m.innerHTML = "تم تحميل GoldHEN v2.4b18.14 بنجاح ...";
+    m.innerHTML = "تم تحميل nexHEN v1.05 بنجاح ...";
   }
 }
 
@@ -47,7 +47,7 @@ function hostFail() {
 function hostAlready() {
   var m = document.getElementById("msgs");
   if (m) {
-    m.innerHTML = "تم تحميل GoldHEN مسبقًا ...";
+    m.innerHTML = "تم تحميل nexHEN مسبقًا ...";
   }
 }
 
@@ -237,7 +237,7 @@ let allDone = false,
 
     const KPATCH_FILE =
       "slopkit/patches/" + (off.kpatch || fwKey.replace(".", "") + ".bin");
-    const PAYLOAD_FILE = "goldhen_2.4b18.14.bin";
+    const PAYLOAD_FILE = "nexHEN-PS4.bin";
     const needPatch = ["k_sysent_661", "k_jmp_rsi"].filter(
       (k) => off[k] === undefined,
     );

@@ -53,7 +53,7 @@ async function doJb() {
     }
 
     if (fn.setuid.invoke(0) !== -1) {
-      msgs.innerHTML = "تم تحميل GoldHEN مسبقًا ...";
+      msgs.innerHTML = "تم تحميل nexHEN مسبقًا ...";
       return;
     }
 
@@ -105,13 +105,13 @@ async function doJb() {
       const kpatches_u8 = new Uint8Array(kpatches_buf);
       kernel_patches(kpatches_u8);
 
-      const bin_rsp = await fetch("goldhen_2.4b18.14.bin");
+      const bin_rsp = await fetch("nexHEN-PS4.bin");
       const bin_buf = await bin_rsp.arrayBuffer();
       const bin_u8 = new Uint8Array(bin_buf);
       load_bin(bin_u8);
     }
 
-    msgs.innerHTML = "تم تحميل GoldHEN v2.4b18.14 بنجاح ...";
+    msgs.innerHTML = "تم تحميل nexHEN v1.05 بنجاح ...";
     logger.info("===END===");
   } catch (e) {
     msgs.innerHTML = "فشل التحميل! أعد تشغيل جهازك ...";
